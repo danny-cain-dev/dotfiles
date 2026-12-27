@@ -12,7 +12,11 @@ if ($argc !== 3) {
 
 // UI font size
 foreach (glob("$HOME/.config/JetBrains/*/options/other.xml") as $file) {
-    $xml = simplexml_load_file($file);
+    $xml = @simplexml_load_file($file);
+
+    if (!$xml) {
+        continue;
+    }
 
     $uiSettings = $xml->xpath('component[@name="NotRoamableUiSettings"]')[0] ?? null;
     if (!$uiSettings) {
@@ -33,7 +37,10 @@ foreach (glob("$HOME/.config/JetBrains/*/options/other.xml") as $file) {
 
 // Code font size
 foreach (glob("$HOME/.config/JetBrains/*/options/editor-font.xml") as $file) {
-    $xml = simplexml_load_file($file);
+    $xml = @simplexml_load_file($file);
+    if (!$xml) {
+        continue;
+    }
 
     $defaultFont = $xml->xpath('component[@name="DefaultFont"]')[0] ?? null;
     if (!$defaultFont) {
