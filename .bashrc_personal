@@ -40,6 +40,11 @@ danny() {
     echo "te : Utils - trello estimate"
 }
 
+# Display stored reminders (from ~/.local/reminders)
+if [[ -e /usr/local/bin/reminders ]]; then
+    reminders
+fi
+
 #yarn() {
     #if [ "$1" = "update" ]; then
         ## yarn run v1.19.1

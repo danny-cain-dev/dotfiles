@@ -75,6 +75,7 @@
     t            = tag
     todo         = grep --untracked --line-number 'TODO\\|XXX\\|FIXME'
     unshallow    = fetch --unshallow
+	which-cunt-did-that = blame
 
 [color]
     branch = auto
@@ -84,6 +85,7 @@
 
 [commit]
     verbose = 2
+	gpgsign = true
 
 [core]
     pager = delta-or-less
@@ -148,10 +150,12 @@
 
 [tag]
     sort = version:refname
+	gpgsign = true
 
 [user]
     email = info@alberon.co.uk
     name = Alberon Ltd.
+	signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILtDo64FmBirvCz5XoxqkQp6SixlmcoW9soHn8wP5hbR danny@alberon.co.uk
 
 [include]
     path = .gitconfig_personal
@@ -161,3 +165,5 @@
 	directory = /cygdrive/c/Users/Work
 	directory = /home/www/_site-templates
 	directory = /opt/postal/install
+[gpg]
+	format = ssh
